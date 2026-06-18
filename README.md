@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meridian Real Estate
 
-## Getting Started
+A production-ready, single-page real estate marketing site built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion**, and **TypeScript**.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). No environment variables required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  page.tsx                  Home page (assembles all sections)
+  layout.tsx                Root layout — fonts, metadata
+  globals.css               Tailwind theme tokens
+  properties/
+    page.tsx                Full listings page with sidebar filters
+    [id]/page.tsx           Property detail page (statically generated)
+    [id]/InquiryForm.tsx    Viewing-request form (client component)
 
-## Learn More
+components/
+  layout/
+    Navbar.tsx              Sticky navbar — transparent-over-hero, solid on scroll, hamburger on mobile
+    Footer.tsx              Footer with columns and social links
+  sections/
+    Hero.tsx                Full-viewport hero with parallax image panel
+    StatsBar.tsx            Animated count-up stats strip
+    FeaturedProperties.tsx  6-card grid (#listings)
+    WhyChooseUs.tsx         4 feature blocks + pull quote (#features)
+    HowItWorks.tsx          4-step process timeline (#how-it-works)
+    Testimonials.tsx        3 testimonial cards on dark background (#testimonials)
+    ContactSection.tsx      Split layout: contact info + validated form (#contact)
+  ui/
+    AnimatedSection.tsx     Scroll-entrance wrapper (respects prefers-reduced-motion)
+    Button.tsx              Solid / outline variants
+    PropertyCard.tsx        Listing card with hover lift
+    SectionLabel.tsx        Small all-caps label
 
-To learn more about Next.js, take a look at the following resources:
+lib/
+  properties.ts             All mock property data + helper functions
+  types.ts                  Shared TypeScript interfaces
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customisation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Colors
 
-## Deploy on Vercel
+Edit `app/globals.css` — the `@theme` block defines all palette tokens:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```css
+@theme {
+  --color-cream:      #F7F4EE;   /* page background */
+  --color-ink:        #1A1A18;   /* primary text / dark sections */
+  --color-slate:      #4A4A45;   /* secondary text */
+  --color-gold:       #C9A84C;   /* accent — buttons, icons, highlights */
+  --color-gold-light: #E8D9A8;
+  --color-border:     #E2DDD5;
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The same tokens are mirrored in `tailwind.config.ts` for IDE autocomplete.
+
+### Fonts
+
+Fonts load in `app/layout.tsx` via `next/font/google`. To swap them, replace `Cormorant_Garamond` and/or `Inter` with any Google Font and update the CSS variable names in `globals.css`.
+
+### Listings
+
+All property data lives in `lib/properties.ts` as a typed array. Each entry follows the `Property` interface in `lib/types.ts`. To add or edit a listing:
+
+1. Copy an existing entry in the `properties` array.
+2. Assign a unique `id` string.
+3. Use any Unsplash source URL for `image` (already allowed in `next.config.ts`).
+4. Set `featured: true` to include it in the homepage grid (first 6 featured items are shown).
+
+### Agent / Brand Details
+
+| What | Where |
+|------|-------|
+| Logo name | `components/layout/Navbar.tsx` |
+| Site title & description | `app/layout.tsx` (metadata export) |
+| Contact info (phone, email, address) | `components/sections/ContactSection.tsx` → `contactDetails` |
+| Hero stats | `components/sections/Hero.tsx` → `heroStats` |
+| Stats bar numbers | `components/sections/StatsBar.tsx` → `stats` |
+| Testimonials | `components/sections/Testimonials.tsx` → `testimonials` |
+| Feature blocks | `components/sections/WhyChooseUs.tsx` → `features` |
+
+## Scripts
+
+| Command | Action |
+|---------|--------|
+| `npm run dev` | Start dev server at localhost:3000 |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint check |

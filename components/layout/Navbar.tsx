@@ -7,10 +7,11 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const navLinks = [
-  { label: "Properties", href: "/properties" },
-  { label: "Neighborhoods", href: "#" },
-  { label: "About", href: "#" },
-  { label: "Journal", href: "#" },
+  { label: "Listings", href: "#listings" },
+  { label: "About", href: "#features" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+  { label: "All Properties", href: "/properties" },
 ];
 
 export function Navbar() {

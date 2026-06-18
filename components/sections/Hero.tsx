@@ -68,7 +68,7 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 w-full md:w-1/2 bg-cream flex flex-col justify-center px-8 md:px-14 lg:px-20"
+        className="relative z-10 w-full md:w-1/2 bg-cream flex flex-col justify-center px-8 md:px-14 lg:px-24 py-20 md:py-0"
       >
         <motion.div variants={item}>
           <SectionLabel>Boutique Real Estate · Est. 2008</SectionLabel>
@@ -76,23 +76,24 @@ export function Hero() {
 
         <motion.h1
           variants={item}
-          className="font-cormorant italic font-light text-[56px] md:text-[72px] lg:text-[88px] leading-[1.05] text-ink mt-6"
+          className="font-cormorant italic font-light text-[64px] md:text-[80px] lg:text-[96px] leading-[1.0] text-ink mt-8"
         >
-          Where Spaces<br />Become<br />Sanctuaries
+          Exceptional<br />Homes.<br />
+          <span className="not-italic font-normal text-gold">Expertly Placed.</span>
         </motion.h1>
 
         <motion.p
           variants={item}
-          className="font-inter text-[16px] leading-[1.7] text-slate mt-6 max-w-sm"
+          className="font-inter text-[17px] leading-[1.8] text-slate mt-8 max-w-[360px]"
         >
-          We curate exceptional properties across the city&apos;s most sought-after addresses.
+          We match discerning buyers and sellers with properties that are genuinely worth their time — across the city&apos;s most sought-after addresses.
         </motion.p>
 
-        <motion.div variants={item} className="flex flex-wrap gap-3 mt-8">
-          <Button href="/properties" variant="solid">
+        <motion.div variants={item} className="flex flex-wrap gap-4 mt-10">
+          <Button href="/properties" variant="solid" className="px-8 py-4 text-[15px]">
             Explore Properties
           </Button>
-          <Button href="#how-it-works" variant="outline">
+          <Button href="#how-it-works" variant="outline" className="px-8 py-4 text-[15px]">
             How We Work
           </Button>
         </motion.div>
@@ -100,7 +101,7 @@ export function Hero() {
         {/* Stats */}
         <motion.div
           variants={item}
-          className="flex items-center gap-6 mt-10 pt-8 border-t border-[#E2DDD5]"
+          className="flex items-center gap-6 mt-12 pt-8 border-t border-[#E2DDD5]"
         >
           {heroStats.map((stat, i) => (
             <div key={stat.label} className="flex items-center gap-6">

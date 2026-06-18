@@ -8,7 +8,7 @@ export function FeaturedProperties() {
   const featured = getFeaturedProperties();
 
   return (
-    <section className="py-24 bg-cream">
+    <section id="listings" className="py-24 bg-cream">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <AnimatedSection className="text-center mb-14">
           <SectionLabel>Featured Listings</SectionLabel>

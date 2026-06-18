@@ -25,7 +25,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="py-24 bg-[#1A1A18]">
+    <section id="testimonials" className="py-24 bg-[#1A1A18]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <AnimatedSection className="text-center mb-14">
           <SectionLabel light>Client Stories</SectionLabel>

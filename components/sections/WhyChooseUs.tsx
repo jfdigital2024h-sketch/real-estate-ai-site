@@ -28,7 +28,7 @@ const features = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-24 bg-cream border-t border-[#E2DDD5]">
+    <section id="features" className="py-24 bg-cream border-t border-[#E2DDD5]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-start">
           {/* Left */}
